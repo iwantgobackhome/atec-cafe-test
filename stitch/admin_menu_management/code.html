@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ATEC Cafe | Admin Menu Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "secondary-fixed-dim": "#bcc8d2",
+              "tertiary": "#00613d",
+              "surface-container-highest": "#fadbde",
+              "surface-container-low": "#fff0f1",
+              "surface-variant": "#fadbde",
+              "on-tertiary-fixed-variant": "#005233",
+              "primary": "#aa003e",
+              "on-secondary-fixed": "#111d24",
+              "on-primary": "#ffffff",
+              "inverse-surface": "#3f2b2e",
+              "secondary-container": "#d5e1ec",
+              "on-primary-fixed": "#400012",
+              "inverse-on-surface": "#ffeced",
+              "surface-dim": "#f2d3d5",
+              "on-surface": "#281719",
+              "inverse-primary": "#ffb2bc",
+              "secondary-fixed": "#d8e4ef",
+              "outline-variant": "#e4bdc1",
+              "primary-fixed-dim": "#ffb2bc",
+              "on-primary-container": "#ffeaeb",
+              "surface-container": "#ffe9ea",
+              "on-error": "#ffffff",
+              "surface-bright": "#fff8f7",
+              "on-secondary-container": "#58646d",
+              "error": "#ba1a1a",
+              "surface": "#fff8f7",
+              "tertiary-fixed-dim": "#77daa6",
+              "error-container": "#ffdad6",
+              "on-background": "#281719",
+              "on-surface-variant": "#5c3f43",
+              "on-secondary": "#ffffff",
+              "on-primary-fixed-variant": "#910034",
+              "primary-fixed": "#ffd9dd",
+              "primary-container": "#d70051",
+              "background": "#fff8f7",
+              "surface-tint": "#bd0046",
+              "surface-container-high": "#ffe1e3",
+              "on-tertiary": "#ffffff",
+              "on-tertiary-container": "#b4ffd3",
+              "outline": "#906f72",
+              "surface-container-lowest": "#ffffff",
+              "tertiary-container": "#007c50",
+              "tertiary-fixed": "#94f7c0",
+              "secondary": "#546069",
+              "on-tertiary-fixed": "#002112",
+              "on-secondary-fixed-variant": "#3c4851",
+              "on-error-container": "#93000a"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #e4bdc1;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface antialiased">
+<!-- Top Navigation Bar (Shared Component) -->
+<nav class="fixed top-0 w-full z-50 bg-white/85 dark:bg-zinc-950/85 backdrop-blur-md shadow-sm shadow-zinc-200/50 dark:shadow-none">
+<div class="flex justify-between items-center h-16 px-6 w-full max-w-full">
+<div class="flex items-center gap-8">
+<span class="text-2xl font-black italic tracking-tighter text-[#D70051]">ATEC Cafe</span>
+<div class="hidden md:flex items-center gap-6 font-['Manrope'] font-medium text-sm tracking-tight">
+<a class="text-zinc-500 dark:text-zinc-400 hover:text-[#D70051] transition-colors duration-200" href="#">Menu</a>
+<a class="text-zinc-500 dark:text-zinc-400 hover:text-[#D70051] transition-colors duration-200" href="#">Orders</a>
+<a class="text-zinc-500 dark:text-zinc-400 hover:text-[#D70051] transition-colors duration-200" href="#">Dashboard</a>
+<a class="text-[#D70051] font-bold border-b-2 border-[#D70051] pb-1" href="#">Management</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-zinc-500 hover:bg-zinc-50 dark:hover:bg-zinc-900 transition-colors duration-200 rounded-full active:scale-95 duration-150">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="h-8 w-8 rounded-full overflow-hidden border border-outline-variant">
+<img alt="User profile" class="h-full w-full object-cover" data-alt="professional male portrait with neutral background for user profile avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDsYuLHxMM68jZgQpWURomj_o0QexvQQFS_DJTWJbhBUf42vPamT6H8caF52tVMOIOvV6AujJyu0ckYWRr_Bico6SrV3e9573_zRD-QDWmacdgKDS5A4bwz9hsOk9Ibyfn9fYtTvc4YGZbKIxkHohhu0qXbWyiRyJ-hOFG3N8xE0DAKPrICbnUNi26ZM6GCj5KddfVpaouHXVREvhCR-XIbMI3ik-Lqek_h87DyrYEjv-dkcOea5FsqLg1s0QTL1znmCQHgX8IOvdEm"/>
+</div>
+<button class="p-2 text-zinc-500 hover:bg-zinc-50 dark:hover:bg-zinc-900 transition-colors duration-200 rounded-full active:scale-95 duration-150">
+<span class="material-symbols-outlined">logout</span>
+</button>
+</div>
+</div>
+</nav>
+<!-- Side Navigation (Shared Component) -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-zinc-50 dark:bg-zinc-950 flex flex-col py-8 pt-24 hidden lg:flex">
+<div class="px-6 mb-8">
+<h2 class="text-sm font-bold uppercase tracking-widest text-zinc-400 mb-1">Admin Console</h2>
+<p class="text-xs text-zinc-500">System Overview</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="text-zinc-600 dark:text-zinc-400 px-6 py-3 flex items-center gap-3 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-all duration-300" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-['Inter'] text-sm">Dashboard</span>
+</a>
+<a class="bg-[#D70051]/10 text-[#D70051] font-semibold border-l-4 border-[#D70051] px-6 py-3 flex items-center gap-3 transition-all duration-300" href="#">
+<span class="material-symbols-outlined">restaurant_menu</span>
+<span class="font-['Inter'] text-sm">Menu Management</span>
+</a>
+<a class="text-zinc-600 dark:text-zinc-400 px-6 py-3 flex items-center gap-3 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-all duration-300" href="#">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="font-['Inter'] text-sm">Order Queue</span>
+</a>
+<a class="text-zinc-600 dark:text-zinc-400 px-6 py-3 flex items-center gap-3 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-all duration-300" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-['Inter'] text-sm">Inventory</span>
+</a>
+<a class="text-zinc-600 dark:text-zinc-400 px-6 py-3 flex items-center gap-3 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-all duration-300" href="#">
+<span class="material-symbols-outlined">badge</span>
+<span class="font-['Inter'] text-sm">Staff</span>
+</a>
+</nav>
+<div class="px-4 mb-4">
+<button class="w-full bg-[#D70051] text-white rounded-xl py-3 px-4 flex items-center justify-center gap-2 font-semibold shadow-lg shadow-[#D70051]/20 active:scale-95 transition-transform">
+<span class="material-symbols-outlined">add</span>
+                New Menu Item
+            </button>
+</div>
+<div class="mt-auto border-t border-zinc-200 dark:border-zinc-800 pt-4">
+<a class="text-zinc-600 dark:text-zinc-400 px-6 py-3 flex items-center gap-3 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-all duration-300" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-['Inter'] text-sm">Settings</span>
+</a>
+<a class="text-zinc-600 dark:text-zinc-400 px-6 py-3 flex items-center gap-3 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-all duration-300" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-['Inter'] text-sm">Support</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="lg:ml-64 pt-24 pb-12 px-8 lg:px-16 min-h-screen">
+<!-- Header Section -->
+<header class="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div class="max-w-2xl">
+<h1 class="text-5xl font-bold font-headline tracking-tight text-on-surface mb-2">Menu Management</h1>
+<p class="text-lg text-secondary font-body">Curate the daily offerings of the ATEC In-house Cafe. Manage pricing, availability, and presentation.</p>
+</div>
+<div class="flex items-center gap-3">
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400 group-focus-within:text-primary transition-colors">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container-low border-none focus:ring-0 rounded-xl w-64 text-sm font-body" placeholder="Search menu..." type="text"/>
+</div>
+</div>
+</header>
+<!-- Stats Overview (Asymmetric Layout) -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+<div class="bg-surface-container-low p-6 rounded-3xl relative overflow-hidden group">
+<div class="relative z-10">
+<span class="text-label-md font-semibold text-secondary uppercase tracking-widest mb-1 block">Active Items</span>
+<span class="text-4xl font-black font-headline text-primary">42</span>
+</div>
+<div class="absolute -right-4 -bottom-4 opacity-5 group-hover:scale-110 transition-transform duration-500">
+<span class="material-symbols-outlined text-8xl">restaurant</span>
+</div>
+</div>
+<div class="bg-surface-container-low p-6 rounded-3xl relative overflow-hidden group">
+<div class="relative z-10">
+<span class="text-label-md font-semibold text-secondary uppercase tracking-widest mb-1 block">Out of Stock</span>
+<span class="text-4xl font-black font-headline text-error">03</span>
+</div>
+<div class="absolute -right-4 -bottom-4 opacity-5 group-hover:scale-110 transition-transform duration-500">
+<span class="material-symbols-outlined text-8xl">error_outline</span>
+</div>
+</div>
+<div class="bg-tertiary-fixed p-6 rounded-3xl relative overflow-hidden group">
+<div class="relative z-10">
+<span class="text-label-md font-semibold text-on-tertiary-fixed-variant uppercase tracking-widest mb-1 block">Average Prep Time</span>
+<span class="text-4xl font-black font-headline text-on-tertiary-fixed-variant">12m</span>
+</div>
+<div class="absolute -right-4 -bottom-4 opacity-5 group-hover:scale-110 transition-transform duration-500 text-on-tertiary-fixed-variant">
+<span class="material-symbols-outlined text-8xl">timer</span>
+</div>
+</div>
+</div>
+<!-- Menu Management Table/List -->
+<div class="bg-surface-container-lowest rounded-[2rem] shadow-sm overflow-hidden">
+<div class="p-8 border-b border-surface-container">
+<div class="flex items-center justify-between">
+<div class="flex gap-4">
+<button class="px-4 py-2 bg-surface-container-high rounded-full text-sm font-semibold text-primary">All Items</button>
+<button class="px-4 py-2 hover:bg-surface-container-low rounded-full text-sm font-semibold text-secondary transition-colors">Main Course</button>
+<button class="px-4 py-2 hover:bg-surface-container-low rounded-full text-sm font-semibold text-secondary transition-colors">Beverages</button>
+<button class="px-4 py-2 hover:bg-surface-container-low rounded-full text-sm font-semibold text-secondary transition-colors">Desserts</button>
+</div>
+<button class="p-2 hover:bg-surface-container-low rounded-xl transition-colors">
+<span class="material-symbols-outlined text-zinc-400">filter_list</span>
+</button>
+</div>
+</div>
+<div class="overflow-x-auto custom-scrollbar">
+<table class="w-full text-left border-separate border-spacing-0">
+<thead>
+<tr class="bg-surface-container-low/30">
+<th class="px-8 py-5 text-label-md font-bold text-secondary uppercase tracking-wider">Item Details</th>
+<th class="px-6 py-5 text-label-md font-bold text-secondary uppercase tracking-wider">Category</th>
+<th class="px-6 py-5 text-label-md font-bold text-secondary uppercase tracking-wider">Price</th>
+<th class="px-6 py-5 text-label-md font-bold text-secondary uppercase tracking-wider">Availability</th>
+<th class="px-8 py-5 text-label-md font-bold text-secondary uppercase tracking-wider text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container">
+<!-- Item 1 -->
+<tr class="group hover:bg-surface-container-low transition-colors duration-200">
+<td class="px-8 py-5">
+<div class="flex items-center gap-4">
+<div class="h-16 w-16 rounded-2xl overflow-hidden shadow-sm flex-shrink-0">
+<img alt="Avocado Toast" class="h-full w-full object-cover" data-alt="vibrant avocado toast with poached eggs and microgreens on a rustic wooden plate, soft morning light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAlj-7yAkoksse2zPYoDBz_R4AYaJE-bXsUOp2nGqnj7HwI07Vdewy8gX31ELR1u6S3kqsmDwAIx4xjjoUyrGCR9SRRcKWr8vJ_jZ35Xa07s3qz7_XyeoHJpFfAdG3zlpZHByoQcBdDdgeVYVsofKtv9tov90TBQe-uxViiOlCrGlCZrsORm50P_hodPuWkIAJrKm9mmrDraW9uJ98fHlkwnBURCYrxsjtdhlki7SGlNpBnqWEoQyfdN-4Ts6j8LyO1ml5o4mi0ROmK"/>
+</div>
+<div>
+<h4 class="text-title-lg font-semibold text-on-surface">Avocado Bliss Toast</h4>
+<p class="text-sm text-secondary line-clamp-1">Sourdough, smashed avocado, poached eggs...</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 bg-secondary-container text-on-secondary-container rounded-full text-xs font-bold uppercase tracking-wider">Breakfast</span>
+</td>
+<td class="px-6 py-5">
+<span class="text-body-lg font-bold text-on-surface">$12.50</span>
+</td>
+<td class="px-6 py-5">
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-zinc-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</td>
+<td class="px-8 py-5 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="p-2 text-zinc-400 hover:text-primary hover:bg-primary/5 rounded-xl transition-all">
+<span class="material-symbols-outlined">edit</span>
+</button>
+<button class="p-2 text-zinc-400 hover:text-error hover:bg-error/5 rounded-xl transition-all">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Item 2 -->
+<tr class="group hover:bg-surface-container-low transition-colors duration-200">
+<td class="px-8 py-5">
+<div class="flex items-center gap-4">
+<div class="h-16 w-16 rounded-2xl overflow-hidden shadow-sm flex-shrink-0">
+<img alt="Iced Coffee" class="h-full w-full object-cover" data-alt="tall glass of specialty cold brew coffee with milk swirls and ice cubes, minimalist aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAn2lg8u5as57ERJcRd3B8IpY8MQqx98kUC_C9nMjwtUrMb8dzasQtnE__r-IOTkGTGWBkTwtNtZ2RZ4yTSGxDUgi5PTEW-E8eJN9AUrPGOgDR2In6GcI219eZT1Q_UOdhOhgKVrj2Rwjfq2tuRAbIuoNwVhp1wgcxmpWSCNOVOY0QN_U9WUCU-3ciHhOuKqGnYJEpUd3cGA7y0wVcZROVmD8zKW7jVXo-ZEFhjF5eWl6E9mA0vS73bHLnvpCmnCkfq36urGkY809Lv"/>
+</div>
+<div>
+<h4 class="text-title-lg font-semibold text-on-surface">Signature Cold Brew</h4>
+<p class="text-sm text-secondary line-clamp-1">18-hour steep, single origin beans...</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 bg-secondary-container text-on-secondary-container rounded-full text-xs font-bold uppercase tracking-wider">Beverage</span>
+</td>
+<td class="px-6 py-5">
+<span class="text-body-lg font-bold text-on-surface">$5.50</span>
+</td>
+<td class="px-6 py-5">
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-zinc-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</td>
+<td class="px-8 py-5 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="p-2 text-zinc-400 hover:text-primary hover:bg-primary/5 rounded-xl transition-all">
+<span class="material-symbols-outlined">edit</span>
+</button>
+<button class="p-2 text-zinc-400 hover:text-error hover:bg-error/5 rounded-xl transition-all">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Item 3 -->
+<tr class="group hover:bg-surface-container-low transition-colors duration-200">
+<td class="px-8 py-5">
+<div class="flex items-center gap-4">
+<div class="h-16 w-16 rounded-2xl overflow-hidden shadow-sm flex-shrink-0">
+<img alt="Beef Burger" class="h-full w-full object-cover" data-alt="gourmet wagyu beef burger with melting cheese and fresh lettuce on a brioche bun, professional food styling" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBkHJL3pOh_WzBiftk_0nn1lBQKKzAKG5veQDTrAwIIzus8NxjP9gr1gTrR5gbMvUwdGj83-njXMsza5OeHqCexZn3W0Ld1UPzpF3JSuijTJsxlb61GN9FvCcvXvNO5j4rGfKMUfML78M4lYJEh-KaB355Qs6Z-WXOg92whPSvRQf-6YHBhw3AGNR7gB5oirHEWZIfo_DzuYdUMIO4_7SEdfBZ6UMDE6ZN3rYljv5TIhC2NlKTEpd4Rf9uemXLeIaj2Cwf4M67xLQXe"/>
+</div>
+<div>
+<h4 class="text-title-lg font-semibold text-on-surface">The ATEC Wagyu Burger</h4>
+<p class="text-sm text-secondary line-clamp-1">Wagyu beef, caramelized onion, truffle aioli...</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 bg-secondary-container text-on-secondary-container rounded-full text-xs font-bold uppercase tracking-wider">Lunch</span>
+</td>
+<td class="px-6 py-5">
+<span class="text-body-lg font-bold text-on-surface">$18.00</span>
+</td>
+<td class="px-6 py-5">
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-zinc-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</td>
+<td class="px-8 py-5 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="p-2 text-zinc-400 hover:text-primary hover:bg-primary/5 rounded-xl transition-all">
+<span class="material-symbols-outlined">edit</span>
+</button>
+<button class="p-2 text-zinc-400 hover:text-error hover:bg-error/5 rounded-xl transition-all">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination-ish Footer -->
+<div class="p-8 bg-surface-container-low/30 border-t border-surface-container flex items-center justify-between">
+<span class="text-sm text-secondary">Showing 1 to 3 of 42 items</span>
+<div class="flex items-center gap-2">
+<button class="p-2 hover:bg-white rounded-lg transition-colors border border-transparent hover:border-outline-variant">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center bg-primary text-white rounded-lg font-bold">1</button>
+<button class="w-8 h-8 flex items-center justify-center hover:bg-white rounded-lg transition-colors border border-transparent hover:border-outline-variant">2</button>
+<button class="w-8 h-8 flex items-center justify-center hover:bg-white rounded-lg transition-colors border border-transparent hover:border-outline-variant">3</button>
+<button class="p-2 hover:bg-white rounded-lg transition-colors border border-transparent hover:border-outline-variant">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Modal Form (Edit/Add) - Overlaying Design -->
+<div class="fixed inset-0 z-[100] flex items-center justify-center p-6 md:p-12 overflow-hidden bg-on-surface/40 backdrop-blur-sm">
+<div class="bg-surface w-full max-w-4xl max-h-[921px] rounded-[2.5rem] shadow-2xl overflow-hidden flex flex-col md:flex-row relative">
+<!-- Close Button -->
+<button class="absolute top-6 right-6 p-2 hover:bg-surface-container rounded-full z-10 text-on-surface">
+<span class="material-symbols-outlined">close</span>
+</button>
+<!-- Modal Sidebar (Image Preview area) -->
+<div class="w-full md:w-1/3 bg-surface-container-low p-8 flex flex-col justify-center items-center text-center">
+<div class="w-48 h-48 rounded-3xl overflow-hidden shadow-xl mb-6 bg-surface-container-high flex items-center justify-center group cursor-pointer relative">
+<img alt="Upload Preview" class="h-full w-full object-cover" data-alt="gourmet healthy breakfast platter featuring fresh organic ingredients, vibrant colors and balanced composition" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA1vgY5lD2l4Tvbv3T16nxL54njEpnLTIXi25XNwN_Ca5-vG647xB1y686CCAuaTEQzBiwjsDRwFfF0j0hbMTeQE4Zz527RabXBb96b2DyGhDXnP-oHhBnIXqdkkrtYvgix-DeOn4QVbub-MQc8wG2qmdA6peCjPQMX0Sn2_K9t8bHMJ8eW4XaNC01K9aCUlU7O4VJh1Zhax06jfdnOMVe5VXt22gk3U2zis4JnP-O4BEsOgvTZEnb6NbeJ2YgAL0xwhFTRldXpIFXd"/>
+<div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-4xl">add_a_photo</span>
+</div>
+</div>
+<h3 class="text-xl font-headline font-bold text-on-surface mb-2">Item Preview</h3>
+<p class="text-sm text-secondary">Uploaded images should be square (1:1) and under 2MB for optimal loading.</p>
+</div>
+<!-- Modal Content (Form Fields) -->
+<div class="flex-1 p-8 md:p-12 overflow-y-auto custom-scrollbar">
+<header class="mb-8">
+<h2 class="text-3xl font-headline font-bold text-on-surface">Edit Menu Item</h2>
+<p class="text-secondary">Update the core details and visibility settings for this dish.</p>
+</header>
+<form class="space-y-6">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="text-label-md font-bold text-secondary uppercase tracking-wider ml-1">Item Name</label>
+<input class="w-full bg-surface-container border-none focus:ring-0 focus:border-l-4 focus:border-primary transition-all rounded-xl py-3 px-4 text-on-surface font-body" type="text" value="Avocado Bliss Toast"/>
+</div>
+<div class="space-y-2">
+<label class="text-label-md font-bold text-secondary uppercase tracking-wider ml-1">Price ($)</label>
+<input class="w-full bg-surface-container border-none focus:ring-0 focus:border-l-4 focus:border-primary transition-all rounded-xl py-3 px-4 text-on-surface font-body" step="0.01" type="number" value="12.50"/>
+</div>
+</div>
+<div class="space-y-2">
+<label class="text-label-md font-bold text-secondary uppercase tracking-wider ml-1">Category</label>
+<select class="w-full bg-surface-container border-none focus:ring-0 focus:border-l-4 focus:border-primary transition-all rounded-xl py-3 px-4 text-on-surface font-body appearance-none">
+<option>Breakfast</option>
+<option selected="">Lunch</option>
+<option>Dinner</option>
+<option>Beverage</option>
+<option>Dessert</option>
+</select>
+</div>
+<div class="space-y-2">
+<label class="text-label-md font-bold text-secondary uppercase tracking-wider ml-1">Description</label>
+<textarea class="w-full bg-surface-container border-none focus:ring-0 focus:border-l-4 focus:border-primary transition-all rounded-xl py-3 px-4 text-on-surface font-body" rows="3">Toasted artisanal sourdough topped with hand-smashed Hass avocados, poached free-range eggs, pickled radish, and a drizzle of chili-infused honey.</textarea>
+</div>
+<div class="space-y-2">
+<label class="text-label-md font-bold text-secondary uppercase tracking-wider ml-1">Image URL</label>
+<input class="w-full bg-surface-container border-none focus:ring-0 focus:border-l-4 focus:border-primary transition-all rounded-xl py-3 px-4 text-on-surface font-body" type="url" value="https://images.unsplash.com/photo-1546069901-ba9599a7e63c"/>
+</div>
+<div class="flex items-center justify-between p-4 bg-surface-container-low rounded-2xl">
+<div>
+<p class="font-bold text-on-surface">Available for Order</p>
+<p class="text-sm text-secondary">Toggling this off will hide the item from the customer menu immediately.</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-14 h-7 bg-zinc-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[4px] after:left-[4px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<div class="pt-6 flex gap-4">
+<button class="flex-1 bg-gradient-to-b from-primary to-primary-container text-white py-4 px-6 rounded-2xl font-bold shadow-lg shadow-primary/20 active:scale-95 transition-transform" type="submit">Save Changes</button>
+<button class="px-8 py-4 bg-surface-container-high text-on-surface rounded-2xl font-bold hover:bg-surface-container-highest transition-colors" type="button">Discard</button>
+</div>
+</form>
+</div>
+</div>
+</div>
+</body></html>

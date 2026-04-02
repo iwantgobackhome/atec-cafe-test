@@ -1,0 +1,32 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd /home/user/test && npx eslint --no-warn-ignored --quiet $CLAUDE_FILE_PATH 2>&1 || true",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd /home/user/test && npm run lint 2>&1",
+            "timeout": 60
+          },
+          {
+            "type": "agent",
+            "prompt": "git diff로 변경된 코드를 확인하고 코드 리뷰를 수행하세요. 다음을 확인하세요:\n1. 버그나 논리적 오류가 없는지\n2. 보안 취약점이 없는지 (XSS, injection 등)\n3. TypeScript 타입 안전성\n4. 불필요한 코드나 console.log가 남아있지 않은지\n\n문제가 있으면 구체적으로 무엇이 잘못되었는지 알려주세요. 문제가 없으면 '리뷰 통과'라고 답하세요.",
+            "timeout": 120
+          }
+        ]
+      }
+    ]
+  }
+}

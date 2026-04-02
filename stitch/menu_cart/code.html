@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "secondary-fixed-dim": "#bcc8d2",
+              "tertiary": "#00613d",
+              "surface-container-highest": "#fadbde",
+              "surface-container-low": "#fff0f1",
+              "surface-variant": "#fadbde",
+              "on-tertiary-fixed-variant": "#005233",
+              "primary": "#aa003e",
+              "on-secondary-fixed": "#111d24",
+              "on-primary": "#ffffff",
+              "inverse-surface": "#3f2b2e",
+              "secondary-container": "#d5e1ec",
+              "on-primary-fixed": "#400012",
+              "inverse-on-surface": "#ffeced",
+              "surface-dim": "#f2d3d5",
+              "on-surface": "#281719",
+              "inverse-primary": "#ffb2bc",
+              "secondary-fixed": "#d8e4ef",
+              "outline-variant": "#e4bdc1",
+              "primary-fixed-dim": "#ffb2bc",
+              "on-primary-container": "#ffeaeb",
+              "surface-container": "#ffe9ea",
+              "on-error": "#ffffff",
+              "surface-bright": "#fff8f7",
+              "on-secondary-container": "#58646d",
+              "error": "#ba1a1a",
+              "surface": "#fff8f7",
+              "tertiary-fixed-dim": "#77daa6",
+              "error-container": "#ffdad6",
+              "on-background": "#281719",
+              "on-surface-variant": "#5c3f43",
+              "on-secondary": "#ffffff",
+              "on-primary-fixed-variant": "#910034",
+              "primary-fixed": "#ffd9dd",
+              "primary-container": "#d70051",
+              "background": "#fff8f7",
+              "surface-tint": "#bd0046",
+              "surface-container-high": "#ffe1e3",
+              "on-tertiary": "#ffffff",
+              "on-tertiary-container": "#b4ffd3",
+              "outline": "#906f72",
+              "surface-container-lowest": "#ffffff",
+              "tertiary-container": "#007c50",
+              "tertiary-fixed": "#94f7c0",
+              "secondary": "#546069",
+              "on-tertiary-fixed": "#002112",
+              "on-secondary-fixed-variant": "#3c4851",
+              "on-error-container": "#93000a"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        display: inline-block;
+        line-height: 1;
+        text-transform: none;
+        letter-spacing: normal;
+        word-wrap: normal;
+        white-space: nowrap;
+        direction: ltr;
+      }
+      .glass-nav {
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+      }
+      body {
+        font-family: 'Inter', sans-serif;
+        background-color: #fff8f7;
+        color: #281719;
+      }
+      .font-headline { font-family: 'Manrope', sans-serif; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- Top Navigation Shell -->
+<header class="fixed top-0 w-full z-50 bg-white/85 dark:bg-zinc-950/85 glass-nav shadow-sm shadow-zinc-200/50">
+<div class="flex justify-between items-center h-16 px-6 w-full max-w-full">
+<div class="flex items-center gap-8">
+<span class="text-2xl font-black italic tracking-tighter text-[#D70051] font-headline">ATEC Cafe</span>
+<nav class="hidden md:flex items-center gap-6 font-['Manrope'] font-medium text-sm tracking-tight">
+<a class="text-[#D70051] font-bold border-b-2 border-[#D70051] pb-1" href="#">Menu</a>
+<a class="text-zinc-500 hover:text-[#D70051] transition-colors" href="#">Orders</a>
+<a class="text-zinc-500 hover:text-[#D70051] transition-colors" href="#">Dashboard</a>
+<a class="text-zinc-500 hover:text-[#D70051] transition-colors" href="#">Management</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full hover:bg-zinc-50 transition-colors active:scale-95">
+<span class="material-symbols-outlined text-zinc-600">notifications</span>
+</button>
+<div class="flex items-center gap-3 pl-4 border-l border-outline-variant/30">
+<div class="w-8 h-8 rounded-full overflow-hidden bg-surface-container">
+<img alt="User profile" class="w-full h-full object-cover" data-alt="Close up professional headshot of a smiling man in a clean office environment with soft natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJbSAJVa1-UaW-58DJSmAzNc4TMEj_R02J9Et3q02ghP96IpS-qvxJkxL-WMReiA4FKBC7g3SlI7dn-JUyw7k2w84ecjoBmMV6dpQOlJ73Q9PbmwX4dFVfq6x2pVCNQwFWWE5RqlK6pTJn3-C342DvwA7OkqHJxkm7ehkDETTLhwyvMV7_yiKKr08Pll0kGK8P-skQiKCVH0cxf998WJxOy_PR9WgwK5h25kaxnNUCI0-aV6rtFfAm3od9G1wmSckplpeg50c9rmXK"/>
+</div>
+<button class="p-2 rounded-full hover:bg-zinc-50 transition-colors active:scale-95">
+<span class="material-symbols-outlined text-zinc-600">logout</span>
+</button>
+</div>
+</div>
+</div>
+</header>
+<main class="pt-24 pb-12 px-6 lg:px-12 max-w-[1600px] mx-auto flex gap-10">
+<!-- Menu Content Canvas -->
+<div class="flex-grow">
+<!-- Hero Title Section -->
+<section class="mb-12">
+<h1 class="font-headline text-5xl font-bold tracking-tight text-on-surface mb-2">Morning Brew.</h1>
+<p class="text-secondary font-body">Expertly crafted caffeine to fuel your productivity.</p>
+</section>
+<!-- Category Tabs -->
+<div class="flex gap-4 mb-10 overflow-x-auto pb-2 scrollbar-hide">
+<button class="px-6 py-2.5 rounded-full bg-primary text-on-primary font-medium text-sm shadow-lg shadow-primary/20 flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">coffee</span> Coffee
+                </button>
+<button class="px-6 py-2.5 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high transition-colors font-medium text-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">local_bar</span> Drink
+                </button>
+<button class="px-6 py-2.5 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high transition-colors font-medium text-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">restaurant</span> Food
+                </button>
+<button class="px-6 py-2.5 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high transition-colors font-medium text-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">cake</span> Dessert
+                </button>
+</div>
+<!-- Bento Menu Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
+<!-- Item Card 1 -->
+<div class="group relative bg-surface-container-low rounded-xl overflow-hidden hover:bg-surface-container-lowest transition-all duration-300 hover:shadow-2xl hover:shadow-on-surface/5 p-4">
+<div class="aspect-[4/3] rounded-lg overflow-hidden mb-6">
+<img alt="Hot Latte" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Minimalist top-down view of a creamy caffe latte with intricate tulip latte art in a white ceramic cup on a pale stone surface" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7KaFF1HKKHqG5bIeespJ3btjBk10Z2Cf95M23KI9Api5i0e3MqkVaGUEDkPnKXqoYfc3Vy9KBiieerwsWdpjpUsvfGiRb6v6vF75ESEAFSPjYPMDI55fhmxe-10TrxPAv9paRbXpCurvRA9LwkK0cezarklTqGyWBTQWy2-8ZDyPLYJRIsyyQyJRVZQCtSqbpzArhjQnfBc8XntencB-tgX9J6oQtrt6OW9Kf81VY57uv33Fu6hITpf9--0ILiunjJ9n3m0dhn3yn"/>
+</div>
+<div class="space-y-1 mb-6">
+<div class="flex justify-between items-start">
+<h3 class="font-headline text-xl font-bold text-on-surface">Signature Latte</h3>
+<span class="font-headline font-bold text-[#D70051]">₩4,500</span>
+</div>
+<p class="text-sm text-secondary leading-relaxed font-body">Double shot espresso with silky micro-foam milk.</p>
+</div>
+<button class="w-full py-3 bg-primary text-on-primary font-bold rounded-lg flex items-center justify-center gap-2 active:scale-[0.98] transition-transform">
+<span class="material-symbols-outlined text-[20px]">add</span> Add to Order
+                    </button>
+</div>
+<!-- Item Card 2 -->
+<div class="group relative bg-surface-container-low rounded-xl overflow-hidden hover:bg-surface-container-lowest transition-all duration-300 hover:shadow-2xl hover:shadow-on-surface/5 p-4">
+<div class="aspect-[4/3] rounded-lg overflow-hidden mb-6">
+<img alt="Iced Americano" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Chilled glass of dark iced americano with condensation and floating ice cubes on a warm wooden table in morning sunlight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDQ_aiG3M1-izCPT89v8onA-xtP3tbD9D94LX2PVjYlKUTCg25wxL5M6Ye8jjx3JN75O76895wljTco3KAnqN-rLRTrRxjWRaznFfYkgoOLoF6Hq9Qs2D-At5DeBgBtRtxzi81E4T5-DJE-XYDQWyOEi3zsSW9_a5tVJuTCYNf58epA-CCBH8Cycr55VQGM2-N2LrxnnfSM9wGrrHQbE-NIBuURrxLKh--3NEadbEh2sfJbSzkBiFNcjOPi7RztF5sRjz5HKBJWw8S4"/>
+</div>
+<div class="space-y-1 mb-6">
+<div class="flex justify-between items-start">
+<h3 class="font-headline text-xl font-bold text-on-surface">Cold Brew Reserve</h3>
+<span class="font-headline font-bold text-[#D70051]">₩5,200</span>
+</div>
+<p class="text-sm text-secondary leading-relaxed font-body">12-hour slow steeped single origin beans.</p>
+</div>
+<button class="w-full py-3 bg-primary text-on-primary font-bold rounded-lg flex items-center justify-center gap-2 active:scale-[0.98] transition-transform">
+<span class="material-symbols-outlined text-[20px]">add</span> Add to Order
+                    </button>
+</div>
+<!-- Item Card 3 -->
+<div class="group relative bg-surface-container-low rounded-xl overflow-hidden hover:bg-surface-container-lowest transition-all duration-300 hover:shadow-2xl hover:shadow-on-surface/5 p-4">
+<div class="aspect-[4/3] rounded-lg overflow-hidden mb-6">
+<img alt="Flat White" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Creamy flat white coffee in a small green ceramic cup with dark rich espresso visible through the foam on a marble table" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvnC_VoaWH9mlqvrUzIzXvikJHjxvBGjaTpnjUdiETKHAAXhVepv4JjAnXqi-ytZpBzRgkIdmnQ2vikGmmVb7pG7Z5kGNzUz0LSxqoOzhbMjrOx0snNwCQGipwFDKcgxTpsYKcADiQjliS9us0RRUzwTJVsnybbjH0GtsjljZ3kjSED0Hv1GNLJ5jfU81uN8PbAVCtzl0GeEQr4EeWz9i_et7SKX-ycIV845cELs7yZUOVWc2g2ji6MVbzachCldsoGSk-m-5GJTWI"/>
+</div>
+<div class="space-y-1 mb-6">
+<div class="flex justify-between items-start">
+<h3 class="font-headline text-xl font-bold text-on-surface">Oat Flat White</h3>
+<span class="font-headline font-bold text-[#D70051]">₩4,800</span>
+</div>
+<p class="text-sm text-secondary leading-relaxed font-body">Nutty espresso paired with premium barista-grade oat milk.</p>
+</div>
+<button class="w-full py-3 bg-primary text-on-primary font-bold rounded-lg flex items-center justify-center gap-2 active:scale-[0.98] transition-transform">
+<span class="material-symbols-outlined text-[20px]">add</span> Add to Order
+                    </button>
+</div>
+<!-- Item Card 4 -->
+<div class="group relative bg-surface-container-low rounded-xl overflow-hidden hover:bg-surface-container-lowest transition-all duration-300 hover:shadow-2xl hover:shadow-on-surface/5 p-4">
+<div class="aspect-[4/3] rounded-lg overflow-hidden mb-6">
+<img alt="Double Espresso" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Rich dark double espresso in a glass cup with thick golden crema on top, dark moody background with subtle coffee beans" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA7vZ6CRrFAK1Y0mMS9heyRcWM1tjQ0ICYfoi3VjaC4296C-MF4mKxD7_TsLoXrC1lUrxlcq22n_hNkfa64srC-ZThrHkGtQYaHr88Iq69IqBN9dzwF8pWBI3Luc6p3e-zWnsUcGKwXtfC7wQofexqTdpHQsFH9Y3_rGAoiN6hNC8JUuiPckP2IKXhqjLT7rN0NjLXyXbkz69xwjs1EuOzgE3fBV7bTiCCCvjdReoB4awON9MkcAf79So1LDYguevoTTJg0NlfDuuf4"/>
+</div>
+<div class="space-y-1 mb-6">
+<div class="flex justify-between items-start">
+<h3 class="font-headline text-xl font-bold text-on-surface">Double Espresso</h3>
+<span class="font-headline font-bold text-[#D70051]">₩3,800</span>
+</div>
+<p class="text-sm text-secondary leading-relaxed font-body">Pure intensity. A double shot of our house blend.</p>
+</div>
+<button class="w-full py-3 bg-primary text-on-primary font-bold rounded-lg flex items-center justify-center gap-2 active:scale-[0.98] transition-transform">
+<span class="material-symbols-outlined text-[20px]">add</span> Add to Order
+                    </button>
+</div>
+</div>
+</div>
+<!-- Sidebar Cart (The Digital Concierge) -->
+<aside class="hidden xl:flex flex-col w-[400px] h-[calc(100vh-120px)] sticky top-24 bg-surface-container-lowest rounded-2xl shadow-xl shadow-on-surface/5 p-8">
+<div class="flex items-center justify-between mb-8">
+<h2 class="font-headline text-2xl font-bold text-on-surface">Your Cart</h2>
+<span class="bg-surface-container-high px-3 py-1 rounded-full text-xs font-bold text-primary">3 ITEMS</span>
+</div>
+<!-- Cart Items List -->
+<div class="flex-grow overflow-y-auto space-y-6 pr-2 mb-8">
+<!-- Cart Item 1 -->
+<div class="flex gap-4">
+<div class="w-20 h-20 rounded-lg overflow-hidden flex-shrink-0">
+<img alt="Signature Latte" class="w-full h-full object-cover" data-alt="Close up of latte art in a white cup" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDgOBr6G-UXEJeCPsRchcL5AxHNuRGG5ZFPU1NVjn4XYS5QIDsSavzX39BN0ylf2e26ysdze-jIUz2mIY2yFc6JnnMk1_SvDZ7he9H8SxVPkRjnWqKmwmys9fSWX0vkQhegPA_Blk6cVA3oj3hhwspcZpZS3PbPgCXWIGhfWaa2d_RisNkzZ-EjAbd-LJ1-wGJwTT5dcWLjVOzyI6mY0y5DYrHou45EBVI5k_wL7sY6pWaOUJq6SxCqUAa0SLJqunfK22xDr03eSXPH"/>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start mb-1">
+<h4 class="font-headline font-bold text-sm">Signature Latte</h4>
+<button class="text-secondary hover:text-error transition-colors">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+<div class="text-xs text-secondary mb-3">Oat Milk, Extra Hot</div>
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-3 bg-surface-container rounded-full px-2 py-1">
+<button class="w-6 h-6 flex items-center justify-center rounded-full hover:bg-surface-container-high"><span class="material-symbols-outlined text-[14px]">remove</span></button>
+<span class="text-xs font-bold w-4 text-center">1</span>
+<button class="w-6 h-6 flex items-center justify-center rounded-full hover:bg-surface-container-high"><span class="material-symbols-outlined text-[14px]">add</span></button>
+</div>
+<span class="font-bold text-sm">₩4,500</span>
+</div>
+</div>
+</div>
+<!-- Cart Item 2 -->
+<div class="flex gap-4">
+<div class="w-20 h-20 rounded-lg overflow-hidden flex-shrink-0">
+<img alt="Oat Flat White" class="w-full h-full object-cover" data-alt="Close up of a flat white coffee in a small cup" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDg4cZBRYV1f4x_c-3VElaF1BTDmsx2AMlOd7BAaQ50ZBurbtmbAXwcYIgINOX_JaazGQUXPFGGE4XoNRy_UtF_z8f75IEH2K0_jMs24vuULBb8C9HFDG_tSteRajZwCs5ghhKu7ZgPNAFspcbTNXpbw9hDvM0srGMa_mcGEa8y4TdgRvNhzCluMwD2hZYl4EE5QFzGpOq-HDYkZ4yBUeopPOHYjS1tlbkz7faIiOFPBb2KVFUy_PISnDvotOSF0FNsx1vURsXDaG0h"/>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start mb-1">
+<h4 class="font-headline font-bold text-sm">Oat Flat White</h4>
+<button class="text-secondary hover:text-error transition-colors">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+<div class="text-xs text-secondary mb-3">Regular Size</div>
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-3 bg-surface-container rounded-full px-2 py-1">
+<button class="w-6 h-6 flex items-center justify-center rounded-full hover:bg-surface-container-high"><span class="material-symbols-outlined text-[14px]">remove</span></button>
+<span class="text-xs font-bold w-4 text-center">2</span>
+<button class="w-6 h-6 flex items-center justify-center rounded-full hover:bg-surface-container-high"><span class="material-symbols-outlined text-[14px]">add</span></button>
+</div>
+<span class="font-bold text-sm">₩9,600</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Cart Footer -->
+<div class="pt-8 border-t border-outline-variant/20 space-y-6">
+<div class="space-y-2">
+<div class="flex justify-between text-sm text-secondary">
+<span>Subtotal</span>
+<span>₩14,100</span>
+</div>
+<div class="flex justify-between text-sm text-secondary">
+<span>VAT (10%)</span>
+<span>₩1,410</span>
+</div>
+<div class="flex justify-between items-end pt-2">
+<span class="font-headline font-bold text-lg">Total</span>
+<span class="font-headline font-extrabold text-2xl text-[#D70051]">₩15,510</span>
+</div>
+</div>
+<button class="w-full py-4 bg-gradient-to-b from-primary to-[#80002e] text-on-primary font-headline font-bold rounded-xl shadow-lg shadow-primary/20 hover:shadow-xl transition-all active:scale-[0.98] flex items-center justify-center gap-3">
+                    Order Now
+                    <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</aside>
+</main>
+<!-- Mobile Floating Cart Button -->
+<button class="xl:hidden fixed bottom-6 right-6 bg-primary text-on-primary w-16 h-16 rounded-full shadow-2xl flex items-center justify-center z-40 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-3xl">shopping_cart</span>
+<span class="absolute -top-1 -right-1 bg-[#281719] text-white text-[10px] font-bold w-6 h-6 rounded-full flex items-center justify-center border-2 border-surface">3</span>
+</button>
+</body></html>

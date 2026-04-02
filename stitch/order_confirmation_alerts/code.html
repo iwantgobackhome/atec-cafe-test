@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ATEC Cafe - Order Confirmation</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "secondary-fixed-dim": "#bcc8d2",
+                "tertiary": "#00613d",
+                "surface-container-highest": "#fadbde",
+                "surface-container-low": "#fff0f1",
+                "surface-variant": "#fadbde",
+                "on-tertiary-fixed-variant": "#005233",
+                "primary": "#aa003e",
+                "on-secondary-fixed": "#111d24",
+                "on-primary": "#ffffff",
+                "inverse-surface": "#3f2b2e",
+                "secondary-container": "#d5e1ec",
+                "on-primary-fixed": "#400012",
+                "inverse-on-surface": "#ffeced",
+                "surface-dim": "#f2d3d5",
+                "on-surface": "#281719",
+                "inverse-primary": "#ffb2bc",
+                "secondary-fixed": "#d8e4ef",
+                "outline-variant": "#e4bdc1",
+                "primary-fixed-dim": "#ffb2bc",
+                "on-primary-container": "#ffeaeb",
+                "surface-container": "#ffe9ea",
+                "on-error": "#ffffff",
+                "surface-bright": "#fff8f7",
+                "on-secondary-container": "#58646d",
+                "error": "#ba1a1a",
+                "surface": "#fff8f7",
+                "tertiary-fixed-dim": "#77daa6",
+                "error-container": "#ffdad6",
+                "on-background": "#281719",
+                "on-surface-variant": "#5c3f43",
+                "on-secondary": "#ffffff",
+                "on-primary-fixed-variant": "#910034",
+                "primary-fixed": "#ffd9dd",
+                "primary-container": "#d70051",
+                "background": "#fff8f7",
+                "surface-tint": "#bd0046",
+                "surface-container-high": "#ffe1e3",
+                "on-tertiary": "#ffffff",
+                "on-tertiary-container": "#b4ffd3",
+                "outline": "#906f72",
+                "surface-container-lowest": "#ffffff",
+                "tertiary-container": "#007c50",
+                "tertiary-fixed": "#94f7c0",
+                "secondary": "#546069",
+                "on-tertiary-fixed": "#002112",
+                "on-secondary-fixed-variant": "#3c4851",
+                "on-error-container": "#93000a"
+              },
+              fontFamily: {
+                "headline": ["Manrope"],
+                "body": ["Inter"],
+                "label": ["Inter"]
+              },
+              borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .editorial-shadow {
+            box-shadow: 0 24px 48px -12px rgba(40, 23, 25, 0.08);
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface antialiased">
+<!-- Top Navigation Bar (Shared Component) -->
+<header class="fixed top-0 w-full z-50 bg-white/85 dark:bg-zinc-950/85 backdrop-blur-md shadow-sm shadow-zinc-200/50">
+<nav class="flex justify-between items-center h-16 px-6 w-full max-w-full">
+<div class="text-2xl font-black italic tracking-tighter text-[#D70051]">ATEC Cafe</div>
+<div class="hidden md:flex items-center gap-8 font-['Manrope'] font-medium text-sm tracking-tight">
+<a class="text-zinc-500 dark:text-zinc-400 hover:text-[#D70051] transition-colors duration-200" href="#">Menu</a>
+<a class="text-[#D70051] font-bold border-b-2 border-[#D70051] pb-1 transition-colors duration-200" href="#">Orders</a>
+<a class="text-zinc-500 dark:text-zinc-400 hover:text-[#D70051] transition-colors duration-200" href="#">Dashboard</a>
+<a class="text-zinc-500 dark:text-zinc-400 hover:text-[#D70051] transition-colors duration-200" href="#">Management</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-zinc-500 hover:bg-zinc-50 rounded-full transition-colors active:scale-95 duration-150 ease-in-out">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden bg-surface-container">
+<img alt="User profile" data-alt="professional male avatar in a bright studio setting with soft lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvAPFjkAPWJk5cj-5w5W85CiYuQ0UMrw3Dl_x4kDxW9eLQLWQYzElbtbreC5M3tJbxbmtiaeLI5cRn1VZin-92Hp06zNO2nw4aw51gnicwCiCNQC0n6gHzeaFBi-AOlkXkM5sAX_LoxRrcdsOBsnHEOtVrnOZE-44xzQ9kmJwb1Cnum4kT4H8ew5WaJgvxrsQuR_jbPtgvORQZMSSSh3Glc5gcja4keH7nl-HbR3ypBmN8GW0VrYHVcAcuTgvDjHWrFsF3CFFf976h"/>
+</div>
+</div>
+</nav>
+</header>
+<!-- Main Content (Blurred Menu Screen Background) -->
+<main class="pt-24 px-6 md:px-20 min-h-screen blur-[6px] pointer-events-none select-none">
+<div class="max-w-7xl mx-auto">
+<h1 class="font-headline text-5xl font-bold mb-12 text-on-surface">Coffee &amp; Beyond</h1>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Placeholder Menu Cards -->
+<div class="bg-surface-container-low p-6 rounded-xl space-y-6">
+<div class="aspect-square bg-surface-variant rounded-lg overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="vibrant espresso macchiato with perfect crema on a minimalist ceramic saucer" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDysIIW3_LkCMWe3D--GMk4bIFre7uO4azTu5lim_UlWDipi_TM6X-5Y52r1QAUU9T0vQP62joXqY7pkwpxB_nAhZTQXSY4ckQycm0OpL4bhdZ4NpAfxbbSUKLp9LzDe1Ow2TMKs2Hnz4QDSyC3zzoknnjQcD9l5ZEe_VgXu3kJXKwOaWLA99Co-4gOiTdLoKjWg7hMRxxciB8UsNZ2WqLKKPcouVzFHwUZVaVr3ZHV14ynnMyBbNxk5IPxT6IcNRhGYXiH5oNLDioJ"/>
+</div>
+<div>
+<h3 class="font-headline text-xl font-medium">Double Espresso</h3>
+<p class="text-on-surface-variant text-sm mt-1">Rich, bold, and energizing.</p>
+</div>
+</div>
+<div class="bg-surface-container-low p-6 rounded-xl space-y-6">
+<div class="aspect-square bg-surface-variant rounded-lg overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="creamy latte art heart in a white cup with soft overhead morning light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDrjF5nwzR3O0X3t7MaeZ3ESol_R0XGBF_LQW398cjlSuTp00Z0Z4uRVobK0hRUhXLEZ2kl6Mdwl6wMEmLQuEtQVdmdu-WoobMWiBLCSQCqyzmzVC5AxsACE8omJeKxUZR8DBz5oCW8V_Aw7bukF5pNMy8-aYZTVl-Sb1Rk8SaUuvymqY27y7fAp6WjzZ__FSLhzC5eyVANGZa4r-GqtcyLsercs-uBiBfM0bZJmTLg0HoQlwgx6dyLrAoDAHGBnJcWP1AqbUy8lkxA"/>
+</div>
+<div>
+<h3 class="font-headline text-xl font-medium">Velvet Latte</h3>
+<p class="text-on-surface-variant text-sm mt-1">Silky microfoam over dark roast.</p>
+</div>
+</div>
+<div class="bg-surface-container-low p-6 rounded-xl space-y-6">
+<div class="aspect-square bg-surface-variant rounded-lg overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="sparkling hibiscus iced tea in a tall glass with fresh mint leaves and condensation" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5vopc6hJ9VmsBaMDptuPG-TQJWLuwfywFVJU0vzJe3NkPAGQp6C3FwTT6UqHwbI3SXX5MMrWxh9lYn6xBlOn-Ze_hhNXhkopSSuHozjLNBfeZTUp0zsVZZ57-ghIVKPZNJKl034FWy3rPXhMeMYU31bfjWhdsnFxsHOBuqKcxzrvQPBqlFHYrphRrwVVw5bhUhSXnJrtAbV0Qm38qsdxoamUsh46OrV661O0wWVgKZQRjHxwfbBZ15rLS4-a9tmA4dy9dU4BMvCaF"/>
+</div>
+<div>
+<h3 class="font-headline text-xl font-medium">Hibiscus Bloom</h3>
+<p class="text-on-surface-variant text-sm mt-1">Floral, refreshing, and bright.</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Overlay Layer (Modal & Toast) -->
+<div class="fixed inset-0 z-[60] flex flex-col items-center justify-center p-4 bg-on-surface/5 backdrop-blur-[2px]">
+<!-- Toast Notification (Top Center) -->
+<div class="fixed top-20 animate-bounce-slow">
+<div class="bg-surface-container-lowest editorial-shadow rounded-full px-6 py-3 flex items-center gap-3 border-l-4 border-primary">
+<span class="material-symbols-outlined text-primary" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-headline font-semibold text-on-surface">Order Received!</span>
+</div>
+</div>
+<!-- Order Summary Modal -->
+<div class="w-full max-w-lg bg-surface-container-lowest editorial-shadow rounded-3xl overflow-hidden flex flex-col">
+<!-- Modal Header -->
+<div class="p-8 pb-4">
+<div class="flex justify-between items-start">
+<div>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant text-[0.65rem] font-bold uppercase tracking-wider mb-3">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                            Preparing
+                        </span>
+<h2 class="font-headline text-3xl font-bold tracking-tight text-on-surface">Order #A-249</h2>
+</div>
+<button class="text-on-surface-variant hover:bg-surface-container rounded-full p-2 transition-colors">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+</div>
+<p class="text-on-surface-variant text-sm mt-2 font-medium">Estimated pick-up: <span class="text-primary font-bold">8 mins</span></p>
+</div>
+<!-- Modal Content (Summary) -->
+<div class="p-8 pt-4 space-y-8">
+<!-- Order Items -->
+<div class="space-y-4">
+<div class="flex justify-between items-center bg-surface-container-low p-4 rounded-2xl">
+<div class="flex gap-4 items-center">
+<div class="w-12 h-12 rounded-xl overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="close up of a latte in a white cup" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtpqbLFM1Qt2s6dm4IL52zZS6nUPWmkiP0fkphWqUEXR0GxHu-Ca_-g7cKoqCaCZ-mEXQbsTkzCZrDtDXsiAQNjUIA-yC5d7-f7yDrWSK4y0SbksuR774dv0RL78K4x2u0LcOfE0EjOvuHlwfUajMp5CfMvRuZKJhdySvurRLmWLXCMF0V--oE81ysaoT09KPDlXAaht_4S9x9c2fCitr226QgQZnmTEnUxkV9gSvFtsccf5cMlk3jPkju6ujZEDraG8AXo0djjrQC"/>
+</div>
+<div>
+<p class="font-headline font-bold text-on-surface">Velvet Latte</p>
+<p class="text-xs text-on-surface-variant">Oat Milk, Extra Hot</p>
+</div>
+</div>
+<span class="font-headline font-bold text-on-surface">$5.50</span>
+</div>
+<div class="flex justify-between items-center bg-surface-container-low p-4 rounded-2xl">
+<div class="flex gap-4 items-center">
+<div class="w-12 h-12 rounded-xl overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="espresso shot in a glass" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqE_jkJdbm-BYahJCswOj7gDmp3mt0GJiWjA0Ny04j2mBt4w10jZOxXJUvSyViWt_Y5-azJLHd00Qq04bneeDj7AkDaUiVNwkkV_JOCUm8tep3SiTuAb9vvl9P0WtUxWfCFIzSA0AwqrRmturNuSZN95NDAzWBFtObp1s6bFhgq4kms2OMEgQ1ahnNR8Cd-CG3jzJXq8jBij63w-f2MLZYeycbOHUrzsoXtJIbFyzNPDFUHGZ8LLkiN-Lngny58hc7faUO6ypC95LV"/>
+</div>
+<div>
+<p class="font-headline font-bold text-on-surface">Double Espresso</p>
+<p class="text-xs text-on-surface-variant">Standard Brew</p>
+</div>
+</div>
+<span class="font-headline font-bold text-on-surface">$3.25</span>
+</div>
+</div>
+<!-- Pickup Instructions Section -->
+<div class="bg-primary/5 rounded-2xl p-6 border-l-4 border-primary">
+<div class="flex items-center gap-3 mb-2">
+<span class="material-symbols-outlined text-primary text-xl" data-icon="store">store</span>
+<h4 class="font-headline font-bold text-primary">Pickup Instructions</h4>
+</div>
+<p class="text-sm text-on-surface-variant leading-relaxed">
+                        Head to the <span class="font-bold text-on-surface">Fast Track Counter</span> near the entrance. Your name will be displayed on the screen when your drink is ready.
+                    </p>
+</div>
+<!-- Footer Summary -->
+<div class="flex justify-between items-end pt-4 border-t border-outline-variant/15">
+<div>
+<p class="text-xs text-on-surface-variant uppercase tracking-widest font-bold">Total Paid</p>
+<p class="text-2xl font-black text-on-surface tracking-tighter">$8.75</p>
+</div>
+<button class="bg-gradient-to-b from-primary to-primary-container text-on-primary font-headline font-bold px-8 py-3 rounded-lg shadow-lg shadow-primary/20 hover:scale-[1.02] active:scale-95 transition-all">
+                        Track Progress
+                    </button>
+</div>
+</div>
+<!-- Progress Visualizer (Subtle) -->
+<div class="w-full h-1.5 bg-surface-container flex">
+<div class="h-full bg-primary w-1/3 transition-all duration-1000"></div>
+<div class="h-full bg-primary/20 w-2/3"></div>
+</div>
+</div>
+<!-- Encouraging Footer Hint -->
+<p class="mt-8 text-on-surface-variant/60 font-label text-xs tracking-widest uppercase flex items-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="energy_savings_leaf">energy_savings_leaf</span>
+            Enjoy your artisan brew
+        </p>
+</div>
+<!-- Hidden SideNavBar for consistency (Mobile) -->
+<div class="md:hidden fixed bottom-0 left-0 right-0 h-16 bg-white/85 backdrop-blur-md flex items-center justify-around z-50 px-4">
+<button class="flex flex-col items-center gap-1 text-[#D70051] font-bold">
+<span class="material-symbols-outlined" data-icon="restaurant_menu" style="font-variation-settings: 'FILL' 1;">restaurant_menu</span>
+<span class="text-[10px] font-['Inter']">Menu</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-zinc-500">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span class="text-[10px] font-['Inter']">Orders</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-zinc-500">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-[10px] font-['Inter']">Dashboard</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-zinc-500">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="text-[10px] font-['Inter']">Settings</span>
+</button>
+</div>
+</body></html>

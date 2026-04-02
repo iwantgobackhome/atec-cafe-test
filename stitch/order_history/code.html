@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Order History | ATEC Cafe</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "secondary-fixed-dim": "#bcc8d2",
+              "tertiary": "#00613d",
+              "surface-container-highest": "#fadbde",
+              "surface-container-low": "#fff0f1",
+              "surface-variant": "#fadbde",
+              "on-tertiary-fixed-variant": "#005233",
+              "primary": "#aa003e",
+              "on-secondary-fixed": "#111d24",
+              "on-primary": "#ffffff",
+              "inverse-surface": "#3f2b2e",
+              "secondary-container": "#d5e1ec",
+              "on-primary-fixed": "#400012",
+              "inverse-on-surface": "#ffeced",
+              "surface-dim": "#f2d3d5",
+              "on-surface": "#281719",
+              "inverse-primary": "#ffb2bc",
+              "secondary-fixed": "#d8e4ef",
+              "outline-variant": "#e4bdc1",
+              "primary-fixed-dim": "#ffb2bc",
+              "on-primary-container": "#ffeaeb",
+              "surface-container": "#ffe9ea",
+              "on-error": "#ffffff",
+              "surface-bright": "#fff8f7",
+              "on-secondary-container": "#58646d",
+              "error": "#ba1a1a",
+              "surface": "#fff8f7",
+              "tertiary-fixed-dim": "#77daa6",
+              "error-container": "#ffdad6",
+              "on-background": "#281719",
+              "on-surface-variant": "#5c3f43",
+              "on-secondary": "#ffffff",
+              "on-primary-fixed-variant": "#910034",
+              "primary-fixed": "#ffd9dd",
+              "primary-container": "#d70051",
+              "background": "#fff8f7",
+              "surface-tint": "#bd0046",
+              "surface-container-high": "#ffe1e3",
+              "on-tertiary": "#ffffff",
+              "on-tertiary-container": "#b4ffd3",
+              "outline": "#906f72",
+              "surface-container-lowest": "#ffffff",
+              "tertiary-container": "#007c50",
+              "tertiary-fixed": "#94f7c0",
+              "secondary": "#546069",
+              "on-tertiary-fixed": "#002112",
+              "on-secondary-fixed-variant": "#3c4851",
+              "on-error-container": "#93000a"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .editorial-gradient {
+            background: linear-gradient(to bottom, #aa003e, #d70051);
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface antialiased">
+<!-- Top Navigation Anchor -->
+<nav class="fixed top-0 w-full z-50 bg-white/85 backdrop-blur-md shadow-sm shadow-zinc-200/50 flex justify-between items-center h-16 px-6 w-full max-w-full">
+<div class="flex items-center gap-8">
+<span class="text-2xl font-black italic tracking-tighter text-[#D70051]">ATEC Cafe</span>
+<div class="hidden md:flex items-center gap-6 font-headline font-medium text-sm tracking-tight">
+<a class="text-zinc-500 hover:text-[#D70051] transition-colors duration-200" href="#">Menu</a>
+<a class="text-[#D70051] font-bold border-b-2 border-[#D70051] pb-1" href="#">Orders</a>
+<a class="text-zinc-500 hover:text-[#D70051] transition-colors duration-200" href="#">Dashboard</a>
+<a class="text-zinc-500 hover:text-[#D70051] transition-colors duration-200" href="#">Management</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative active:scale-95 duration-150 ease-in-out cursor-pointer p-2 rounded-full hover:bg-zinc-50">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-primary rounded-full ring-2 ring-white"></span>
+</div>
+<div class="flex items-center gap-3 pl-4">
+<img alt="User profile" class="w-8 h-8 rounded-full object-cover" data-alt="Close-up portrait of a professional man in a minimalist setting with soft natural window light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBwf8KPNdGS9qqecKx3Ix06v0FloRuXIxwTYN-Szc3RGfSc6jd92N_BcEq8NBFhswFHECIMaerrPbQJdKFMAysgdGN_D_lq557BIdEopePEs7DiY4HkNf0jK-bT8vCWGiwEOT9PyF_W9dfKDDkmyyj2_fGoj_d3e4brgxRpLQarF_PY4IkaLn8MO21fCvx6wmprH5DWFTQ_O9y3ncJmd113rSCFphPQEXMkLIa8cA1IqUoV20UQ6LETqWjSZH9tWrUjLKQ0PsUwhn61"/>
+<span class="material-symbols-outlined text-zinc-500" data-icon="logout">logout</span>
+</div>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="pt-24 pb-20 px-6 max-w-7xl mx-auto">
+<!-- Editorial Header -->
+<header class="mb-12">
+<span class="text-primary font-headline font-bold tracking-widest text-xs uppercase">Your Journey</span>
+<h1 class="text-display-lg font-headline font-bold text-on-surface tracking-tight mt-2 text-5xl">Order History</h1>
+<p class="text-on-surface-variant max-w-xl mt-4 leading-relaxed">Review your past culinary experiences and track real-time preparations from the ATEC kitchen.</p>
+</header>
+<!-- Bento Layout for History -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Filter & Quick Stats (Small Bento Pieces) -->
+<aside class="lg:col-span-3 flex flex-col gap-6">
+<div class="bg-surface-container-low p-6 rounded-xl">
+<h3 class="font-headline font-semibold text-lg mb-4">Quick Filters</h3>
+<div class="space-y-3">
+<button class="w-full flex items-center justify-between px-4 py-3 bg-surface-container-lowest rounded-lg font-medium text-sm text-primary transition-all duration-300 shadow-sm">
+                            All Orders
+                            <span class="material-symbols-outlined text-sm" data-icon="check_circle">check_circle</span>
+</button>
+<button class="w-full flex items-center justify-between px-4 py-3 hover:bg-surface-container-high rounded-lg font-medium text-sm text-on-surface-variant transition-all duration-300">
+                            Active
+                            <span class="w-2 h-2 bg-tertiary rounded-full"></span>
+</button>
+<button class="w-full flex items-center justify-between px-4 py-3 hover:bg-surface-container-high rounded-lg font-medium text-sm text-on-surface-variant transition-all duration-300">
+                            Completed
+                            <span class="material-symbols-outlined text-sm" data-icon="history">history</span>
+</button>
+</div>
+</div>
+<div class="bg-primary p-6 rounded-xl text-white relative overflow-hidden shadow-xl shadow-primary/10">
+<div class="relative z-10">
+<h4 class="text-xs font-bold uppercase tracking-wider opacity-80">Cafe Points</h4>
+<div class="text-4xl font-headline font-bold mt-2">1,240</div>
+<p class="text-xs mt-4 opacity-90 leading-tight">You're 260 points away from a free Espresso Macchiato.</p>
+</div>
+<span class="material-symbols-outlined absolute -right-4 -bottom-4 text-8xl opacity-10 rotate-12" data-icon="local_cafe">local_cafe</span>
+</div>
+</aside>
+<!-- Main Order List (High-End Editorial List) -->
+<div class="lg:col-span-9 space-y-6">
+<!-- Order Card: Ready (Tertiary Green) -->
+<div class="group relative bg-surface-container-lowest hover:bg-surface-container-low transition-all duration-300 p-6 rounded-2xl flex flex-col md:flex-row md:items-center gap-6 shadow-sm shadow-on-surface/5">
+<div class="flex-shrink-0 w-16 h-16 bg-tertiary-fixed rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-on-tertiary-fixed-variant text-3xl" data-icon="restaurant">restaurant</span>
+</div>
+<div class="flex-grow">
+<div class="flex items-center gap-3 mb-1">
+<h2 class="font-headline font-bold text-xl">Order #AC-4902</h2>
+<span class="px-3 py-1 bg-tertiary-fixed text-on-tertiary-fixed-variant text-[10px] font-bold uppercase tracking-widest rounded-full">Ready</span>
+</div>
+<p class="text-on-surface-variant text-sm font-medium">Today, 12:45 PM • 3 Items</p>
+<p class="text-on-surface-variant text-sm mt-2 line-clamp-1">Classic Avocado Toast, Large Iced Latte (Oat Milk), Blueberry Scone</p>
+</div>
+<div class="md:text-right flex flex-row md:flex-col items-center md:items-end justify-between md:justify-center gap-2">
+<span class="font-headline font-bold text-2xl text-on-surface">$24.50</span>
+<button class="editorial-gradient text-white px-6 py-2 rounded-lg text-xs font-bold uppercase tracking-widest hover:scale-105 transition-transform active:scale-95">Collect Now</button>
+</div>
+</div>
+<!-- Order Card: Preparing (Secondary Blue) -->
+<div class="group relative bg-surface-container-lowest hover:bg-surface-container-low transition-all duration-300 p-6 rounded-2xl flex flex-col md:flex-row md:items-center gap-6 shadow-sm shadow-on-surface/5">
+<div class="flex-shrink-0 w-16 h-16 bg-secondary-fixed rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary-fixed-variant text-3xl" data-icon="skillet">skillet</span>
+</div>
+<div class="flex-grow">
+<div class="flex items-center gap-3 mb-1">
+<h2 class="font-headline font-bold text-xl">Order #AC-4905</h2>
+<span class="px-3 py-1 bg-secondary-fixed text-on-secondary-fixed-variant text-[10px] font-bold uppercase tracking-widest rounded-full">Preparing</span>
+</div>
+<p class="text-on-surface-variant text-sm font-medium">Today, 1:12 PM • 1 Item</p>
+<p class="text-on-surface-variant text-sm mt-2 line-clamp-1">Grilled Chicken Pesto Panini</p>
+</div>
+<div class="md:text-right flex flex-row md:flex-col items-center md:items-end justify-between md:justify-center gap-2">
+<span class="font-headline font-bold text-2xl text-on-surface">$14.00</span>
+<div class="h-2 w-24 bg-secondary-container rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-2/3"></div>
+</div>
+</div>
+</div>
+<!-- Order Card: Pending (Yellow) -->
+<div class="group relative bg-surface-container-lowest hover:bg-surface-container-low transition-all duration-300 p-6 rounded-2xl flex flex-col md:flex-row md:items-center gap-6 shadow-sm shadow-on-surface/5">
+<div class="flex-shrink-0 w-16 h-16 bg-surface-container-high rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant text-3xl" data-icon="hourglass_empty">hourglass_empty</span>
+</div>
+<div class="flex-grow">
+<div class="flex items-center gap-3 mb-1">
+<h2 class="font-headline font-bold text-xl">Order #AC-4910</h2>
+<span class="px-3 py-1 bg-surface-container-high text-on-surface-variant text-[10px] font-bold uppercase tracking-widest rounded-full">Pending</span>
+</div>
+<p class="text-on-surface-variant text-sm font-medium">Today, 1:25 PM • 2 Items</p>
+<p class="text-on-surface-variant text-sm mt-2 line-clamp-1">Double Espresso, Pain au Chocolat</p>
+</div>
+<div class="md:text-right flex flex-row md:flex-col items-center md:items-end justify-between md:justify-center gap-2">
+<span class="font-headline font-bold text-2xl text-on-surface">$11.25</span>
+<button class="text-primary text-xs font-bold hover:underline">Cancel Order</button>
+</div>
+</div>
+<!-- Section Divider -->
+<div class="py-4 flex items-center gap-4">
+<div class="h-px flex-grow bg-outline-variant opacity-20"></div>
+<span class="text-on-surface-variant font-headline text-xs font-bold uppercase tracking-widest">Yesterday</span>
+<div class="h-px flex-grow bg-outline-variant opacity-20"></div>
+</div>
+<!-- Order Card: Completed (Gray) -->
+<div class="group relative bg-surface-container-low/50 hover:bg-surface-container-low transition-all duration-300 p-6 rounded-2xl flex flex-col md:flex-row md:items-center gap-6">
+<div class="flex-shrink-0 w-16 h-16 bg-surface-container-high rounded-xl flex items-center justify-center opacity-60">
+<span class="material-symbols-outlined text-on-surface-variant text-3xl" data-icon="task_alt">task_alt</span>
+</div>
+<div class="flex-grow opacity-80">
+<div class="flex items-center gap-3 mb-1">
+<h2 class="font-headline font-bold text-xl">Order #AC-4881</h2>
+<span class="px-3 py-1 bg-secondary-container text-on-secondary-container text-[10px] font-bold uppercase tracking-widest rounded-full">Completed</span>
+</div>
+<p class="text-on-surface-variant text-sm font-medium">Yesterday, 9:15 AM • 2 Items</p>
+<p class="text-on-surface-variant text-sm mt-2 line-clamp-1">Green Detox Smoothie, Protein Breakfast Bowl</p>
+</div>
+<div class="md:text-right flex flex-row md:flex-col items-center md:items-end justify-between md:justify-center gap-2">
+<span class="font-headline font-bold text-2xl text-on-surface opacity-60">$22.00</span>
+<button class="text-secondary text-xs font-bold hover:text-primary transition-colors">Reorder</button>
+</div>
+</div>
+<!-- Order Card: Cancelled (Red) -->
+<div class="group relative bg-surface-container-low/50 hover:bg-surface-container-low transition-all duration-300 p-6 rounded-2xl flex flex-col md:flex-row md:items-center gap-6">
+<div class="flex-shrink-0 w-16 h-16 bg-error-container rounded-xl flex items-center justify-center opacity-60">
+<span class="material-symbols-outlined text-error text-3xl" data-icon="cancel">cancel</span>
+</div>
+<div class="flex-grow opacity-60">
+<div class="flex items-center gap-3 mb-1">
+<h2 class="font-headline font-bold text-xl line-through">Order #AC-4875</h2>
+<span class="px-3 py-1 bg-error-container text-on-error-container text-[10px] font-bold uppercase tracking-widest rounded-full">Cancelled</span>
+</div>
+<p class="text-on-surface-variant text-sm font-medium">Yesterday, 8:40 AM • 1 Item</p>
+<p class="text-on-surface-variant text-sm mt-2 line-clamp-1">Matcha Latte (Soy)</p>
+</div>
+<div class="md:text-right flex flex-row md:flex-col items-center md:items-end justify-between md:justify-center gap-2">
+<span class="font-headline font-bold text-2xl text-on-surface opacity-60">$6.50</span>
+<span class="text-error text-xs font-medium">Refunded</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Featured Carousel (Editorial Style) -->
+<section class="mt-24">
+<h3 class="font-headline font-bold text-2xl mb-8">Recommended for your next visit</h3>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Card 1 -->
+<div class="group cursor-pointer">
+<div class="relative h-64 w-full rounded-2xl overflow-hidden mb-4">
+<img alt="Latte Art" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Close-up of a perfectly poured heart latte art in a ceramic cup on a textured wooden table" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAk493fQ3I8p6Hm9mvvYmHasQCaFKmLe3arEhuQf-4oFkRRz5WEW97_TQVOkFWddHNPk3sxCL1plrjrCE1o3ipk4Ff4uhCIEQo9tptLlZL9YLy656IjACfA4VNDVXnMECkRwsGaducArBqqiMSFyaMHpJ0i0t1iGUH9x_N00BbMQ2GyOZLgACD-7DRFBwmm_cbNB7F-bgFaAzePMwl9fWuvLsgrSMqLnv3p-nNTBNnvYS2_fcVuK01HmED_7JC1km5TZsHqLvyMyZlA"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+<span class="text-white font-bold">Add to Favorites</span>
+</div>
+</div>
+<h4 class="font-headline font-bold text-lg group-hover:text-primary transition-colors">Artisan Cappuccino</h4>
+<p class="text-on-surface-variant text-sm">Double shot espresso with silky micro-foam.</p>
+</div>
+<!-- Card 2 -->
+<div class="group cursor-pointer">
+<div class="relative h-64 w-full rounded-2xl overflow-hidden mb-4">
+<img alt="Sourdough" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Close-up of artisan sourdough bread with crispy crust and poppy seeds on a marble board" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC4AoP1dOEtOUsN7mOFoo8NbgTuDT25zmjb6j2QgDIjHlYatIP8NJSgkQ_fiSxU3He8wsCgweFBA3zYth_0ehBEFAoNfm5JEQvDaRNN3ZMwiRUOgr8sQaIAKOQ_s6fhQA1V3d6RRjNInOgRhbfsHTjz3K8sIilGvFB1lSgUm5J6S8ZYe1U0VNaWcEcKZJzbpYAEMyOugBUV4CrpI3PAe9fLlGlvWQOycCaMFl76h4hVYiNaVks-OCbHQr58g1R51LFkO0zg9NCOPakc"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+<span class="text-white font-bold">Add to Favorites</span>
+</div>
+</div>
+<h4 class="font-headline font-bold text-lg group-hover:text-primary transition-colors">Poppyseed Bagel</h4>
+<p class="text-on-surface-variant text-sm">Hand-rolled, boiled, and baked daily.</p>
+</div>
+<!-- Card 3 -->
+<div class="group cursor-pointer">
+<div class="relative h-64 w-full rounded-2xl overflow-hidden mb-4">
+<img alt="Iced Tea" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Refreshing glass of hibiscus iced tea with fresh mint and ice cubes in soft sunlight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCF-440HGA2MlDQVEVA26QYnwxwACQr3tFtVlpQl9HF29FK4RfSRBIq6MBf2B0GcDgKBbfDiJP1S2eP7YpYf61axUItFkIEgDAVpcez2kfQp87HOtCiRMDEzfYQxT5MhG0chV5ziv3ImUUFX9cd9JOopq0JACZc44-JlIyVLfJHQmToVC7DVDdRjGhO6UzpIKp3QYcFeXbBTdxPFTQ77YwvjGsRQK7OEFoWqMQwdB_gwzUnVf8ARjEX4XoJX5PwLVbeHahwJB4mr_-l"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+<span class="text-white font-bold">Add to Favorites</span>
+</div>
+</div>
+<h4 class="font-headline font-bold text-lg group-hover:text-primary transition-colors">Hibiscus Breeze</h4>
+<p class="text-on-surface-variant text-sm">Refreshing herbal tea with a hint of agave.</p>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Mobile Nav -->
+<div class="md:hidden fixed bottom-0 left-0 right-0 h-16 bg-white/85 backdrop-blur-xl flex items-center justify-around px-4 z-50">
+<button class="flex flex-col items-center gap-1 text-zinc-400">
+<span class="material-symbols-outlined" data-icon="restaurant_menu">restaurant_menu</span>
+<span class="text-[10px] font-bold uppercase">Menu</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-primary">
+<span class="material-symbols-outlined" data-icon="receipt_long" data-weight="fill" style="font-variation-settings: 'FILL' 1;">receipt_long</span>
+<span class="text-[10px] font-bold uppercase">Orders</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-zinc-400">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="text-[10px] font-bold uppercase">Profile</span>
+</button>
+</div>
+</body></html>

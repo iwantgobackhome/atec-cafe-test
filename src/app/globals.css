@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* ── Crimson Quartz Design Tokens ── */
+
+  /* Primary */
+  --color-primary: #aa003e;
+  --color-primary-container: #d70051;
+  --color-on-primary: #ffffff;
+  --color-on-primary-container: #ffeaeb;
+  --color-on-primary-fixed: #400012;
+  --color-on-primary-fixed-variant: #910034;
+  --color-primary-fixed: #ffd9dd;
+  --color-primary-fixed-dim: #ffb2bc;
+  --color-inverse-primary: #ffb2bc;
+
+  /* Secondary */
+  --color-secondary: #546069;
+  --color-secondary-container: #d5e1ec;
+  --color-secondary-fixed: #d8e4ef;
+  --color-secondary-fixed-dim: #bcc8d2;
+  --color-on-secondary: #ffffff;
+  --color-on-secondary-container: #58646d;
+  --color-on-secondary-fixed: #111d24;
+  --color-on-secondary-fixed-variant: #3c4851;
+
+  /* Tertiary */
+  --color-tertiary: #00613d;
+  --color-tertiary-container: #007c50;
+  --color-tertiary-fixed: #94f7c0;
+  --color-tertiary-fixed-dim: #77daa6;
+  --color-on-tertiary: #ffffff;
+  --color-on-tertiary-container: #b4ffd3;
+  --color-on-tertiary-fixed: #002112;
+  --color-on-tertiary-fixed-variant: #005233;
+
+  /* Surface */
+  --color-surface: #fff8f7;
+  --color-surface-bright: #fff8f7;
+  --color-surface-dim: #f2d3d5;
+  --color-surface-variant: #fadbde;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #fff0f1;
+  --color-surface-container: #ffe9ea;
+  --color-surface-container-high: #ffe1e3;
+  --color-surface-container-highest: #fadbde;
+  --color-surface-tint: #bd0046;
+
+  /* On-surface */
+  --color-on-surface: #281719;
+  --color-on-surface-variant: #5c3f43;
+  --color-on-background: #281719;
+  --color-background: #fff8f7;
+
+  /* Outline */
+  --color-outline: #906f72;
+  --color-outline-variant: #e4bdc1;
+
+  /* Error */
+  --color-error: #ba1a1a;
+  --color-error-container: #ffdad6;
+  --color-on-error: #ffffff;
+  --color-on-error-container: #93000a;
+
+  /* Inverse */
+  --color-inverse-surface: #3f2b2e;
+  --color-inverse-on-surface: #ffeced;
+
+  /* Fonts */
+  --font-headline: "Manrope", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-label: "Inter", sans-serif;
+}
+
+/* ── Material Symbols ── */
+.material-symbols-outlined {
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+  display: inline-block;
+  line-height: 1;
+  text-transform: none;
+  letter-spacing: normal;
+  word-wrap: normal;
+  white-space: nowrap;
+  direction: ltr;
+}
+
+/* ── Utility Classes ── */
+.glass-nav {
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.primary-gradient {
+  background: linear-gradient(180deg, #d70051 0%, #aa003e 100%);
+}
+
+.editorial-shadow {
+  box-shadow: 0 24px 48px -12px rgba(40, 23, 25, 0.08);
+}
+
+/* ── Base ── */
+body {
+  font-family: "Inter", sans-serif;
+  background-color: #fff8f7;
+  color: #281719;
+}
+
+/* ── Custom Scrollbar ── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background-color: #e4bdc1;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: #d70051;
+}
